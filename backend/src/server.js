@@ -6,6 +6,8 @@ import dotenv from "dotenv";
 
 import connectDB from "./config/db.js";
 import healthRoutes from "./routes/health.routes.js";
+import documentRoutes from "./routes/document.routes.js";
+import errorHandler from "./middleware/error.middleware.js";
 
 dotenv.config();
 
@@ -31,7 +33,8 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/health", healthRoutes);
-
+app.use("/api/documents", documentRoutes);
+app.use(errorHandler);
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {

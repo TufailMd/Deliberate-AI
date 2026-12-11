@@ -1,0 +1,112 @@
+.library {
+  width: min(1100px, 92%);
+  margin: 50px auto;
+}
+
+.library header span {
+  color: #8caaff;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.library header h1 {
+  margin-bottom: 10px;
+}
+
+.library header p {
+  color: #a8b4ca;
+}
+
+.upload-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 36px;
+}
+
+.panel,
+.document-card {
+  background: #111a30;
+  border: 1px solid #263451;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel input,
+.panel textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #34435e;
+  border-radius: 8px;
+  background: #0b1020;
+  color: white;
+}
+
+.panel button,
+.delete {
+  padding: 12px 18px;
+  background: #526ff5;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.documents {
+  margin-top: 50px;
+}
+
+.document-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.document-card p {
+  color: #9caac1;
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.topics span {
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #26385c;
+  color: #cbdcff;
+  font-size: 12px;
+}
+
+.error {
+  color: #f87171;
+}
+
+.success {
+  color: #4ade80;
+}
+
+@media (max-width: 700px) {
+  .upload-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .document-card {
+    flex-direction: column;
+  }
+}

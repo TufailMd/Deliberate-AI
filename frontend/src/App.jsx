@@ -1,54 +1,48 @@
 
-import { useEffect, useState } from "react";
-import "./App.css";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
 function App() {
-  const [health, setHealth] = useState(null);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    const checkBackend = async () => {
-      try {
-        const response = await fetch(
-          `${import.meta.env.VITE_API_URL}/api/health`
-        );
-
-        if (!response.ok) {
-          throw new Error("Backend or database unavailable");
-        }
-
-        const data = await response.json();
-        setHealth(data);
-      } catch (err) {
-        setError(err.message);
-      }
-    };
-
-    checkBackend();
-  }, []);
-
   return (
-    <main className="app">
-      <section className="hero">
-        <span className="brand">✦ Deliberate.ai</span>
+    <main className="min-h-screen bg-slate-950 p-8 text-white flex items-center justify-center">
+      <Card className="w-full max-w-lg border-slate-800 bg-slate-900 text-white">
+        <CardHeader>
+          <div className="flex justify-between items-center">
+            <Badge className="bg-indigo-500">
+              AI Learning Platform
+            </Badge>
+            <span className="text-sm text-slate-400">
+              PS-01
+            </span>
+          </div>
 
-        <h1>Learn smarter.<br />Understand deeper.</h1>
+          <CardTitle className="text-3xl">
+            Deliberate AI
+          </CardTitle>
 
-        <p>
-          Your personal AI tutor, built around your own
-          study material.
-        </p>
+          <CardDescription className="text-slate-400">
+            Learn smarter. Understand deeper.
+          </CardDescription>
+        </CardHeader>
 
-        <div className="status">
-          <span
-            className={`dot ${health ? "online" : "offline"}`}
-          />
+        <CardContent>
+          <p className="mb-5 text-slate-300">
+            Your personal AI tutor, built around
+            your own study material.
+          </p>
 
-          {health
-            ? `API: Online | Database: ${health.database}`
-            : error || "Connecting to backend..."}
-        </div>
-      </section>
+          <Button className="w-full">
+            Start Learning
+          </Button>
+        </CardContent>
+      </Card>
     </main>
   );
 }
