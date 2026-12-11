@@ -1,0 +1,18 @@
+{
+  "name": "deliberate-ai",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "client": "npm run dev --prefix frontend",
+    "server": "npm run dev --prefix backend",
+    "build": "npm run build --prefix frontend"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
